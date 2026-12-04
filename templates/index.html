@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Audio Merge System</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #f5f5f5;
+            padding: 40px;
+        }
+
+        .container{
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+        }
+
+        label{
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        button{
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        button{
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: #0056b3;
+        }
+
+        audio{
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .output{
+            margin-top: 30px;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Human Conversational Audio Generator</h1>
+
+        <form action="/merge" method="POST" enctype="multipart/form-data">
+
+            <!-- AUDIO 1 -->
+            <label>Upload Audio File 1</label>
+
+            <input type="file" name="audio1" required>
+
+            <!-- AUDIO 2 -->
+            <label>Upload Audio File 2</label>
+
+            <input type="file" name="audio2" required>
+
+            <!-- MERGE TYPE -->
+            <label>Select Merge Type</label>
+
+            <select name="merge_type">
+
+                <option value="overlap">Overlap</option>
+
+                <option value="nonoverlap">Non Overlap</option>
+
+            </select>
+
+            <!-- BUTTON -->
+            <button type="submit">Generate Audio</button>
+
+        </form>
+
+        <!-- MERGED AUDIO OUTPUT -->
+
+        {% if output_audio %}
+        <div class="output">
+            <h3>Merged Audio Output</h3>
+            <audio controls>
+                <source
+                src="{{ url_for('serve_audio', filename=output_audio) }}"
+                type="audio/wav"
+                >
+            </audio>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Audio files
+*.wav
+*.m4a
+*.mp3
+
+# Original custom dataset
+all_wav_files/
+
+# Generated uploads and outputs
+uploads/*
+!uploads/.gitkeep
+!uploads/input/
+!uploads/overlap/
+!uploads/nonoverlap/
+
+uploads/input/*
+!uploads/input/.gitkeep
+
+uploads/overlap/*
+!uploads/overlap/.gitkeep
+
+uploads/nonoverlap/*
+!uploads/nonoverlap/.gitkeep
